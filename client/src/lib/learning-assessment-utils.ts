@@ -158,3 +158,18 @@ export const styleMap: { [key: string]: keyof typeof learningProfiles } = {
   structure: 'analytical',
   context: 'systemic'
 };
+
+export function generateShareableLink(results: {
+  breakdown: Array<{
+    style: string;
+    percentage: number;
+    profile: {
+      name: string;
+      description: string;
+    };
+  }>;
+  averageConfidence: number;
+}) {
+  const data = encodeURIComponent(JSON.stringify(results));
+  return `${window.location.origin}/shared-results?data=${data}`;
+}

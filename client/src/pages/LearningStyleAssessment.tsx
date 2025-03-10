@@ -1,17 +1,19 @@
 import React, { useState, useRef, useMemo, useCallback } from 'react';
-import { RotateCw, ArrowRight } from 'lucide-react';
+import { RotateCw, ArrowRight, Share2 } from 'lucide-react';
 import BehavioralInsights from '@/components/analysis/BehavioralInsights';
 import MovementPattern from '@/components/analysis/MovementPattern';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { 
-  MOVEMENT_THROTTLE, 
+import {
+  MOVEMENT_THROTTLE,
   INTERACTION_BATCH_SIZE,
   calculatePathLinearity,
   questions,
   learningProfiles,
-  styleMap
+  styleMap,
+  generateShareableLink
 } from '@/lib/learning-assessment-utils';
+import { useToast } from '@/hooks/use-toast';
 
 interface Answer {
   questionId: number;
@@ -221,12 +223,40 @@ const LearningStyleAssessment = () => {
   if (showResults) {
     const breakdown = calculateLearningStyleBreakdown();
     const averageConfidence = answers.reduce((acc, curr) => acc + curr.confidenceScore, 0) / answers.length;
+    const { toast } = useToast();
+
+    const handleShare = async () => {
+      const shareableData = {
+        breakdown,
+        averageConfidence
+      };
+      const shareableLink = generateShareableLink(shareableData);
+
+      try {
+        await navigator.clipboard.writeText(shareableLink);
+        toast({
+          title: "Link Copied!",
+          description: "Share this link with others to show your learning style profile.",
+        });
+      } catch (err) {
+        toast({
+          title: "Couldn't Copy Link",
+          description: "Please try again or copy the link manually.",
+          variant: "destructive",
+        });
+      }
+    };
 
     return (
       <div className="min-h-screen bg-gray-900 text-white p-6">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl font-bold mb-6">Your Learning Competency Profile</h1>
-
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-3xl font-bold">Your Learning Competency Profile</h1>
+            <Button onClick={handleShare} className="inline-flex items-center gap-2">
+              <Share2 className="w-4 h-4" />
+              Share Results
+            </Button>
+          </div>
           <div className="grid gap-6">
             <Card className="bg-gray-800/50 border-gray-700">
               <CardContent className="p-6">
@@ -242,10 +272,10 @@ const LearningStyleAssessment = () => {
                         <div
                           className={`h-full ${
                             style === 'embodied' ? 'bg-blue-500' :
-                            style === 'social' ? 'bg-green-500' :
-                            style === 'analytical' ? 'bg-purple-500' :
-                            style === 'creative' ? 'bg-amber-500' :
-                            'bg-pink-500'
+                              style === 'social' ? 'bg-green-500' :
+                                style === 'analytical' ? 'bg-purple-500' :
+                                  style === 'creative' ? 'bg-amber-500' :
+                                    'bg-pink-500'
                           }`}
                           style={{ width: `${percentage}%` }}
                         />
@@ -283,7 +313,7 @@ const LearningStyleAssessment = () => {
                     </p>
                     {breakdown[1].percentage > 25 && (
                       <p className="text-sm text-gray-400 mt-2">
-                        You also show strong tendencies toward {breakdown[1].profile.name}, 
+                        You also show strong tendencies toward {breakdown[1].profile.name},
                         indicating a versatile learning approach that combines different methods.
                       </p>
                     )}
