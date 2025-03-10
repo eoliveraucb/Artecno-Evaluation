@@ -44,7 +44,7 @@ const LearningStyleAssessment = () => {
   const pendingMovements = useRef<any[]>([]);
   const dragIndicatorRef = useRef<HTMLDivElement | null>(null);
 
-  const currentQuestion = questions[currentQuestionIndex];
+  const currentQuestion = questions[language][currentQuestionIndex];
 
   const calculateConfidenceScore = useCallback(() => {
     if (interactionData.length < 2) return 100;
@@ -159,14 +159,14 @@ const LearningStyleAssessment = () => {
         interactionData: [...interactionData]
       }]);
 
-      if (currentQuestionIndex < questions.length - 1) {
+      if (currentQuestionIndex < questions[language].length - 1) {
         setCurrentQuestionIndex(prev => prev + 1);
         handleReset();
       } else {
         setShowResults(true);
       }
     }
-  }, [currentAnswer, currentQuestion.id, currentQuestionIndex, calculateConfidenceScore, interactionData, handleReset]);
+  }, [currentAnswer, currentQuestion.id, currentQuestionIndex, calculateConfidenceScore, interactionData, handleReset, language]);
 
   const calculateLearningStyleBreakdown = () => {
     const styles = {
@@ -360,16 +360,16 @@ const LearningStyleAssessment = () => {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <h1 className="text-2xl font-bold">
-                {t.questionPrefix} {currentQuestionIndex + 1} {t.of} {questions.length}
+                {t.questionPrefix} {currentQuestionIndex + 1} {t.of} {questions[language].length}
               </h1>
               <span className="text-gray-400">
-                {Math.round((currentQuestionIndex / questions.length) * 100)}% {t.complete}
+                {Math.round((currentQuestionIndex / questions[language].length) * 100)}% {t.complete}
               </span>
             </div>
             <div className="w-full bg-gray-800 h-1 rounded-full">
               <div
                 className="bg-blue-500 h-1 rounded-full transition-all duration-300"
-                style={{ width: `${(currentQuestionIndex / questions.length) * 100}%` }}
+                style={{ width: `${(currentQuestionIndex / questions[language].length) * 100}%` }}
               />
             </div>
             <h2 className="text-xl mt-4">{t.questionPrefix}{currentQuestion.question}</h2>
@@ -429,7 +429,7 @@ const LearningStyleAssessment = () => {
                       <RotateCw className="w-5 h-5" />
                     </button>
                     <Button onClick={handleNextQuestion} className="flex items-center gap-2">
-                      {currentQuestionIndex < questions.length - 1 ? t.nextQuestion : t.viewResults}
+                      {currentQuestionIndex < questions[language].length - 1 ? t.nextQuestion : t.viewResults}
                       <ArrowRight className="w-4 h-4" />
                     </Button>
                   </div>
