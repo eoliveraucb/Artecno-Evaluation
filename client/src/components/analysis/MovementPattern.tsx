@@ -2,8 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import * as d3 from 'd3';
 
+interface InteractionData {
+  x: number;
+  y: number;
+  action: string;
+  time: number;
+  quadrant?: string;
+  pause?: number;
+}
+
 interface MovementPatternProps {
-  interactionData: any[];
+  interactionData: InteractionData[];
 }
 
 const MovementPattern: React.FC<MovementPatternProps> = ({ interactionData }) => {
@@ -30,20 +39,20 @@ const MovementPattern: React.FC<MovementPatternProps> = ({ interactionData }) =>
     // Create scales
     const xScale = d3.scaleLinear()
       .domain([
-        d3.min(movements, d => d.x) || 0,
-        d3.max(movements, d => d.x) || 0
+        d3.min(movements, d => d.x) ?? 0,
+        d3.max(movements, d => d.x) ?? 0
       ])
       .range([0, width - margin.left - margin.right]);
 
     const yScale = d3.scaleLinear()
       .domain([
-        d3.min(movements, d => d.y) || 0,
-        d3.max(movements, d => d.y) || 0
+        d3.min(movements, d => d.y) ?? 0,
+        d3.max(movements, d => d.y) ?? 0
       ])
       .range([0, height - margin.top - margin.bottom]);
 
     // Create the line generator
-    const line = d3.line<any>()
+    const line = d3.line<InteractionData>()
       .x(d => xScale(d.x))
       .y(d => yScale(d.y))
       .curve(d3.curveCatmullRom);
