@@ -4,6 +4,8 @@ import BehavioralInsights from '@/components/analysis/BehavioralInsights';
 import MovementPattern from '@/components/analysis/MovementPattern';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { WelcomeModal } from '@/components/WelcomeModal';
+import { useLanguageStore, translations } from '@/lib/translations';
 import {
   MOVEMENT_THROTTLE,
   INTERACTION_BATCH_SIZE,
@@ -23,6 +25,7 @@ interface Answer {
 }
 
 const LearningStyleAssessment = () => {
+  const [showWelcomeModal, setShowWelcomeModal] = useState(true);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [interactionData, setInteractionData] = useState<any[]>([]);
@@ -32,6 +35,9 @@ const LearningStyleAssessment = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const { toast } = useToast();
+
+  const { language, userName } = useLanguageStore();
+  const t = translations[language];
 
   const dropZoneRef = useRef<HTMLDivElement | null>(null);
   const lastUpdateTime = useRef(Date.now());
@@ -255,16 +261,16 @@ const LearningStyleAssessment = () => {
       <div className="min-h-screen bg-gray-900 text-white p-6">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-3xl font-bold">Your Learning Competency Profile</h1>
+            <h1 className="text-3xl font-bold">{t.learningStyleBreakdown}</h1>
             <Button onClick={handleShare} className="inline-flex items-center gap-2">
               <Share2 className="w-4 h-4" />
-              Share Results
+              {t.shareResults}
             </Button>
           </div>
           <div className="grid gap-6">
             <Card className="bg-gray-800/50 border-gray-700">
               <CardContent className="p-6">
-                <h2 className="text-xl font-semibold mb-4">Learning Style Breakdown</h2>
+                <h2 className="text-xl font-semibold mb-4">{t.learningStyleBreakdown}</h2>
                 <div className="space-y-4">
                   {breakdown.map(({ style, percentage, profile }) => (
                     <div key={style} className="space-y-2">
@@ -295,13 +301,12 @@ const LearningStyleAssessment = () => {
 
             <Card className="bg-gray-800/50 border-gray-700">
               <CardContent className="p-6">
-                <h2 className="text-xl font-semibold mb-4">Decision Confidence</h2>
+                <h2 className="text-xl font-semibold mb-4">{t.decisionConfidence}</h2>
                 <p className="text-gray-300">
-                  Average confidence score: {averageConfidence.toFixed(1)}%
+                  {t.averageConfidence}: {averageConfidence.toFixed(1)}%
                 </p>
                 <p className="text-sm text-gray-400 mt-2">
-                  This score reflects how decisively you made your choices throughout the assessment.
-                  Higher scores suggest stronger alignment with your chosen learning styles.
+                  {t.confidenceDescription}
                 </p>
               </CardContent>
             </Card>
@@ -309,16 +314,16 @@ const LearningStyleAssessment = () => {
             {breakdown[0].percentage > 30 && (
               <Card className="bg-gray-800/50 border-gray-700">
                 <CardContent className="p-6">
-                  <h2 className="text-xl font-semibold mb-4">Primary Learning Style</h2>
+                  <h2 className="text-xl font-semibold mb-4">{t.primaryLearningStyle}</h2>
                   <div className="space-y-4 text-gray-300">
                     <p>
-                      Your dominant learning style is the <span className="font-semibold">{breakdown[0].profile.name}</span>.
-                      This suggests you learn best through {breakdown[0].profile.description.toLowerCase()}
+                      {t.dominantStyle} <span className="font-semibold">{breakdown[0].profile.name}</span>.
+                      {t.styleSuggestion} {breakdown[0].profile.description.toLowerCase()}
                     </p>
                     {breakdown[1].percentage > 25 && (
                       <p className="text-sm text-gray-400 mt-2">
-                        You also show strong tendencies toward {breakdown[1].profile.name},
-                        indicating a versatile learning approach that combines different methods.
+                        {t.strongTendency} {breakdown[1].profile.name},
+                        {t.versatileApproach}
                       </p>
                     )}
                   </div>
@@ -336,7 +341,7 @@ const LearningStyleAssessment = () => {
               className="w-full mt-4"
             >
               <RotateCw className="w-4 h-4 mr-2" />
-              Take Assessment Again
+              {t.takeAgain}
             </Button>
           </div>
         </div>
@@ -345,98 +350,104 @@ const LearningStyleAssessment = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <h1 className="text-2xl font-bold">
-              Question {currentQuestionIndex + 1} of {questions.length}
-            </h1>
-            <span className="text-gray-400">
-              {Math.round((currentQuestionIndex / questions.length) * 100)}% Complete
-            </span>
+    <>
+      <WelcomeModal
+        open={showWelcomeModal}
+        onOpenChange={setShowWelcomeModal}
+      />
+      <div className="min-h-screen bg-gray-900 text-white p-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-2xl font-bold">
+                {t.questionPrefix} {currentQuestionIndex + 1} {t.of} {questions.length}
+              </h1>
+              <span className="text-gray-400">
+                {Math.round((currentQuestionIndex / questions.length) * 100)}% {t.complete}
+              </span>
+            </div>
+            <div className="w-full bg-gray-800 h-1 rounded-full">
+              <div
+                className="bg-blue-500 h-1 rounded-full transition-all duration-300"
+                style={{ width: `${(currentQuestionIndex / questions.length) * 100}%` }}
+              />
+            </div>
+            <h2 className="text-xl mt-4">{t.questionPrefix}{currentQuestion.question}</h2>
+            <p className="text-gray-400">{currentQuestion.description}</p>
           </div>
-          <div className="w-full bg-gray-800 h-1 rounded-full">
+
+          <div className="flex flex-col lg:flex-row gap-8">
             <div
-              className="bg-blue-500 h-1 rounded-full transition-all duration-300"
-              style={{ width: `${(currentQuestionIndex / questions.length) * 100}%` }}
-            />
-          </div>
-          <h2 className="text-xl mt-4">{currentQuestion.question}</h2>
-          <p className="text-gray-400">{currentQuestion.description}</p>
-        </div>
+              ref={dropZoneRef}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              className="relative w-full lg:w-96 h-96 border-2 border-gray-600 rounded-lg grid grid-cols-2 grid-rows-2 bg-gray-800/30 touch-none select-none"
+            >
+              {currentQuestion.quadrants.map((quadrant) => (
+                <div
+                  key={quadrant.id}
+                  className={`${quadrant.color} 
+                    ${currentQuadrant === quadrant.id ? 'opacity-100 font-bold' : 'opacity-70'} 
+                    transition-all p-4 flex items-center justify-center text-center text-sm
+                    ${currentAnswer === quadrant.id && !isDragging ? 'ring-2 ring-white/50 font-bold text-white' : 'text-gray-200'}`}
+                >
+                  {quadrant.label}
+                  {currentAnswer === quadrant.id && !isDragging && (
+                    <span className="absolute top-2 right-2 text-green-400">✓</span>
+                  )}
+                </div>
+              ))}
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          <div
-            ref={dropZoneRef}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            className="relative w-full lg:w-96 h-96 border-2 border-gray-600 rounded-lg grid grid-cols-2 grid-rows-2 bg-gray-800/30 touch-none select-none"
-          >
-            {currentQuestion.quadrants.map((quadrant) => (
-              <div
-                key={quadrant.id}
-                className={`${quadrant.color} 
-                  ${currentQuadrant === quadrant.id ? 'opacity-100 font-bold' : 'opacity-70'} 
-                  transition-all p-4 flex items-center justify-center text-center text-sm
-                  ${currentAnswer === quadrant.id && !isDragging ? 'ring-2 ring-white/50 font-bold text-white' : 'text-gray-200'}`}
-              >
-                {quadrant.label}
-                {currentAnswer === quadrant.id && !isDragging && (
-                  <span className="absolute top-2 right-2 text-green-400">✓</span>
-                )}
-              </div>
-            ))}
+              {!currentAnswer && (
+                <div
+                  ref={dragIndicatorRef}
+                  onMouseDown={handleMouseDown}
+                  onTouchStart={handleTouchStart}
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 
+                            p-4 bg-white rounded-full cursor-move hover:bg-gray-200 transition-colors
+                            shadow-lg shadow-black/50 w-12 h-12 flex items-center justify-center text-black touch-none"
+                >
+                  ⬖
+                </div>
+              )}
+            </div>
 
-            {!currentAnswer && (
-              <div
-                ref={dragIndicatorRef}
-                onMouseDown={handleMouseDown}
-                onTouchStart={handleTouchStart}
-                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 
-                          p-4 bg-white rounded-full cursor-move hover:bg-gray-200 transition-colors
-                          shadow-lg shadow-black/50 w-12 h-12 flex items-center justify-center text-black touch-none"
-              >
-                ⬖
+            {currentAnswer && !isDragging && interactionData.length > 0 && (
+              <div className="w-full lg:w-96 space-y-6">
+                <div className="flex items-center justify-between">
+                  <div className="text-2xl font-semibold">
+                    {t.confidenceScore}: {calculateConfidenceScore().toFixed(1)}%
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={handleReset}
+                      className="p-2 rounded-full hover:bg-gray-700/50 transition-colors"
+                      title="Try Again"
+                    >
+                      <RotateCw className="w-5 h-5" />
+                    </button>
+                    <Button onClick={handleNextQuestion} className="flex items-center gap-2">
+                      {currentQuestionIndex < questions.length - 1 ? t.nextQuestion : t.viewResults}
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                <BehavioralInsights
+                  interactionData={interactionData}
+                  confidenceScore={calculateConfidenceScore()}
+                  currentQuadrant={currentQuadrant}
+                />
+
+                <MovementPattern interactionData={interactionData} />
               </div>
             )}
           </div>
-
-          {currentAnswer && !isDragging && interactionData.length > 0 && (
-            <div className="w-full lg:w-96 space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="text-2xl font-semibold">
-                  Confidence Score: {calculateConfidenceScore().toFixed(1)}%
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={handleReset}
-                    className="p-2 rounded-full hover:bg-gray-700/50 transition-colors"
-                    title="Try Again"
-                  >
-                    <RotateCw className="w-5 h-5" />
-                  </button>
-                  <Button onClick={handleNextQuestion} className="flex items-center gap-2">
-                    {currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'View Results'}
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-
-              <BehavioralInsights
-                interactionData={interactionData}
-                confidenceScore={calculateConfidenceScore()}
-                currentQuadrant={currentQuadrant}
-              />
-
-              <MovementPattern interactionData={interactionData} />
-            </div>
-          )}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
