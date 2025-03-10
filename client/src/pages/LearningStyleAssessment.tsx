@@ -80,6 +80,9 @@ const questions = [
   }
 ];
 
+const MOVEMENT_THROTTLE = 50; // ms
+const INTERACTION_BATCH_SIZE = 5;
+
 interface Answer {
   questionId: number;
   selectedQuadrant: string;
@@ -335,9 +338,9 @@ const LearningStyleAssessment = () => {
                         <div
                           className={`h-full ${
                             style === 'visual' ? 'bg-blue-500' :
-                            style === 'auditory' ? 'bg-green-500' :
-                            style === 'reading' ? 'bg-purple-500' :
-                            'bg-amber-500'
+                              style === 'auditory' ? 'bg-green-500' :
+                                style === 'reading' ? 'bg-purple-500' :
+                                  'bg-amber-500'
                           }`}
                           style={{ width: `${percentage}%` }}
                         />
