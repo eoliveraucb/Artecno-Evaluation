@@ -1,0 +1,98 @@
+<form id="assessmentForm">
+    <!-- Question 1 -->
+    <div class="question">
+      <h3>1. When first approaching new information, I:</h3>
+      <label><input type="radio" name="q1" value="A"> Physically interact with materials</label><br>
+      <label><input type="radio" name="q1" value="B"> Discuss with peers</label><br>
+      <label><input type="radio" name="q1" value="C"> Analyze patterns/logic</label><br>
+      <label><input type="radio" name="q1" value="E"> Consider broader implications</label>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+      <h3>2. My ideal learning session includes:</h3>
+      <label><input type="radio" name="q2" value="B"> Group storytelling</label><br>
+      <label><input type="radio" name="q2" value="C"> Structured frameworks</label><br>
+      <label><input type="radio" name="q2" value="D"> Creative experimentation</label><br>
+      <label><input type="radio" name="q2" value="E"> Ethical discussions</label>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+      <h3>3. When solving problems, I:</h3>
+      <label><input type="radio" name="q3" value="A"> Build prototypes</label><br>
+      <label><input type="radio" name="q3" value="C"> Develop step-by-step plans</label><br>
+      <label><input type="radio" name="q3" value="D"> Imagine radical solutions</label><br>
+      <label><input type="radio" name="q3" value="E"> Consider systemic impacts</label>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+      <h3>4. I retain information best through:</h3>
+      <label><input type="radio" name="q4" value="A"> Hands-on practice</label><br>
+      <label><input type="radio" name="q4" value="B"> Verbal explanations</label><br>
+      <label><input type="radio" name="q4" value="D"> Creative expression</label><br>
+      <label><input type="radio" name="q4" value="E"> Real-world applications</label>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+      <h3>5. In collaborative work, I:</h3>
+      <label><input type="radio" name="q5" value="A"> Focus on physical implementation</label><br>
+      <label><input type="radio" name="q5" value="B"> Facilitate group dynamics</label><br>
+      <label><input type="radio" name="q5" value="C"> Ensure methodological rigor</label><br>
+      <label><input type="radio" name="q5" value="D"> Drive innovative thinking</label>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question">
+      <h3>6. When teaching others, I:</h3>
+      <label><input type="radio" name="q6" value="A"> Demonstrate physically</label><br>
+      <label><input type="radio" name="q6" value="B"> Use collaborative dialogue</label><br>
+      <label><input type="radio" name="q6" value="C"> Provide structured systems</label><br>
+      <label><input type="radio" name="q6" value="E"> Connect to bigger contexts</label>
+    </div>
+
+    <button type="button" onclick="calculateResult()">Get Profile</button>
+  </form>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateResult() {
+      const profiles = {
+        A: ["Embodied & Sensory Learner", "Strengths in physical, manual, somatic, and experiential learning. Best in hands-on projects, prototyping, embodied practices."],
+        B: ["Social & Narrative Learner", "Strengths in collaborative, oral, and storytelling-based learning. Best in peer mentorship, debate, and community-driven learning."],
+        C: ["Analytical & Structural Learner", "Strengths in logical, systematic, and research-based learning. Best in structured problem-solving, coding, mathematical reasoning."],
+        D: ["Creative & Generative Learner", "Strengths in iterative, speculative, and experimental learning. Best in open-ended projects, creative AI, speculative design."],
+        E: ["Systems & Relational Learner", "Strengths in holistic, ecological, and ethical thinking. Best in social innovation, systems thinking, interdisciplinary work."]
+      };
+
+      // Calculate scores
+      const counts = {A:0, B:0, C:0, D:0, E:0};
+      for(let i=1; i<=6; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(!selected) return alert("Please answer all questions");
+        counts[selected.value]++;
+      }
+
+      // Get top competencies
+      const maxScore = Math.max(...Object.values(counts));
+      const dominant = Object.keys(counts).filter(k => counts[k] === maxScore);
+
+      // Build results
+      let html = `<h2>🔍 Your Learning Competency Profile</h2>`;
+      
+      if(dominant.length === 1) {
+        html += `<p><strong>${profiles[dominant[0]][0]}</strong><br>${profiles[dominant[0]][1]}</p>`;
+      } else {
+        html += `<p>📌 Hybrid Profile: ${dominant.map(d => profiles[d][0].split(" ")[0]).join("+")}</p>`;
+        dominant.forEach(d => {
+          html += `<p><strong>${profiles[d][0]}</strong><br>${profiles[d][1]}</p>`;
+        });
+        html += `<p>💡 <em>You demonstrate multimodal learning strengths that can be combined situationally</em></p>`;
+      }
+
+      document.getElementById("result").innerHTML = html;
+    }
+  </script>

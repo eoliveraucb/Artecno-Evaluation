@@ -36,77 +36,100 @@ const calculatePathLinearity = (interactionData: any[]) => {
 const questions = [
   {
     id: 1,
-    question: "When learning something new, how do you prefer to gather information?",
-    type: "learning_style",
-    description: "Drag the indicator to the quadrant that best represents your preferred learning style.",
+    question: "When first approaching new information, I:",
+    type: "approach_style",
+    description: "Select your natural first response when encountering new information.",
     quadrants: [
-      { id: 'visual', label: 'I prefer diagrams, graphs, or maps', color: 'bg-blue-900/40' },
-      { id: 'auditory', label: 'I prefer listening to explanations', color: 'bg-green-900/40' },
-      { id: 'reading', label: 'I prefer reading written materials', color: 'bg-purple-900/40' },
-      { id: 'kinesthetic', label: 'I prefer learning by doing', color: 'bg-amber-900/40' }
+      { id: 'physical', label: 'Physically interact with materials', color: 'bg-blue-900/40' },
+      { id: 'social', label: 'Discuss with peers', color: 'bg-green-900/40' },
+      { id: 'analytical', label: 'Analyze patterns/logic', color: 'bg-purple-900/40' },
+      { id: 'conceptual', label: 'Consider broader implications', color: 'bg-amber-900/40' }
     ]
   },
   {
     id: 2,
-    question: "How do you best remember new concepts?",
-    type: "memory_style",
-    description: "Select how you most effectively retain new information.",
+    question: "My ideal learning session includes:",
+    type: "session_preference",
+    description: "Choose what makes a learning session most effective for you.",
     quadrants: [
-      { id: 'visual_memory', label: 'By visualizing images and diagrams', color: 'bg-blue-900/40' },
-      { id: 'auditory_memory', label: 'By repeating it out loud', color: 'bg-green-900/40' },
-      { id: 'written_memory', label: 'By taking notes', color: 'bg-purple-900/40' },
-      { id: 'practice_memory', label: 'By practicing examples', color: 'bg-amber-900/40' }
+      { id: 'storytelling', label: 'Group storytelling', color: 'bg-blue-900/40' },
+      { id: 'framework', label: 'Structured frameworks', color: 'bg-green-900/40' },
+      { id: 'experimentation', label: 'Creative experimentation', color: 'bg-purple-900/40' },
+      { id: 'discussion', label: 'Ethical discussions', color: 'bg-amber-900/40' }
     ]
   },
   {
     id: 3,
-    question: "When solving problems, what approach works best for you?",
+    question: "When solving problems, I:",
     type: "problem_solving",
-    description: "Choose your preferred problem-solving method.",
+    description: "Select your preferred approach to problem-solving.",
     quadrants: [
-      { id: 'visual_thinking', label: 'Drawing diagrams or flowcharts', color: 'bg-blue-900/40' },
-      { id: 'discussion', label: 'Discussing with others', color: 'bg-green-900/40' },
-      { id: 'analysis', label: 'Reading and analyzing text', color: 'bg-purple-900/40' },
-      { id: 'experimentation', label: 'Trial and error', color: 'bg-amber-900/40' }
+      { id: 'prototype', label: 'Build prototypes', color: 'bg-blue-900/40' },
+      { id: 'plan', label: 'Develop step-by-step plans', color: 'bg-green-900/40' },
+      { id: 'imagine', label: 'Imagine radical solutions', color: 'bg-purple-900/40' },
+      { id: 'systemic', label: 'Consider systemic impacts', color: 'bg-amber-900/40' }
     ]
   },
   {
     id: 4,
-    question: "How do you prefer to study for tests?",
-    type: "study_preference",
-    description: "Select your most effective study method.",
+    question: "I retain information best through:",
+    type: "retention_style",
+    description: "Choose how you most effectively remember new information.",
     quadrants: [
-      { id: 'mind_maps', label: 'Creating mind maps and visuals', color: 'bg-blue-900/40' },
-      { id: 'group_study', label: 'Study groups and discussions', color: 'bg-green-900/40' },
-      { id: 'summarizing', label: 'Writing summaries', color: 'bg-purple-900/40' },
-      { id: 'practice_tests', label: 'Taking practice tests', color: 'bg-amber-900/40' }
+      { id: 'practice', label: 'Hands-on practice', color: 'bg-blue-900/40' },
+      { id: 'verbal', label: 'Verbal explanations', color: 'bg-green-900/40' },
+      { id: 'creative', label: 'Creative expression', color: 'bg-purple-900/40' },
+      { id: 'application', label: 'Real-world applications', color: 'bg-amber-900/40' }
     ]
   },
   {
     id: 5,
-    question: "When explaining something to others, what's your approach?",
-    type: "teaching_style",
-    description: "Choose how you naturally explain concepts to others.",
+    question: "In collaborative work, I:",
+    type: "collaboration_style",
+    description: "Select your natural role in group settings.",
     quadrants: [
-      { id: 'draw', label: 'Drawing it out', color: 'bg-blue-900/40' },
-      { id: 'verbal', label: 'Explaining verbally', color: 'bg-green-900/40' },
-      { id: 'write', label: 'Writing it down', color: 'bg-purple-900/40' },
-      { id: 'demonstrate', label: 'Demonstrating practically', color: 'bg-amber-900/40' }
+      { id: 'implementation', label: 'Focus on physical implementation', color: 'bg-blue-900/40' },
+      { id: 'facilitation', label: 'Facilitate group dynamics', color: 'bg-green-900/40' },
+      { id: 'methodology', label: 'Ensure methodological rigor', color: 'bg-purple-900/40' },
+      { id: 'innovation', label: 'Drive innovative thinking', color: 'bg-amber-900/40' }
     ]
   },
   {
     id: 6,
-    question: "When learning a new skill, what helps you most?",
-    type: "skill_acquisition",
-    description: "Select your preferred method for acquiring new skills.",
+    question: "When teaching others, I:",
+    type: "teaching_style",
+    description: "Choose your preferred method of explaining concepts to others.",
     quadrants: [
-      { id: 'watch', label: 'Watching demonstrations', color: 'bg-blue-900/40' },
-      { id: 'listen', label: 'Listening to instructions', color: 'bg-green-900/40' },
-      { id: 'read', label: 'Reading instructions', color: 'bg-purple-900/40' },
-      { id: 'try', label: 'Trying it myself', color: 'bg-amber-900/40' }
+      { id: 'demonstrate', label: 'Demonstrate physically', color: 'bg-blue-900/40' },
+      { id: 'dialogue', label: 'Use collaborative dialogue', color: 'bg-green-900/40' },
+      { id: 'structure', label: 'Provide structured systems', color: 'bg-purple-900/40' },
+      { id: 'context', label: 'Connect to bigger contexts', color: 'bg-amber-900/40' }
     ]
   }
 ];
+
+const learningProfiles = {
+  embodied: {
+    name: "Embodied & Sensory Learner",
+    description: "Strengths in physical, manual, somatic, and experiential learning. Best in hands-on projects, prototyping, embodied practices."
+  },
+  social: {
+    name: "Social & Narrative Learner",
+    description: "Strengths in collaborative, oral, and storytelling-based learning. Best in peer mentorship, debate, and community-driven learning."
+  },
+  analytical: {
+    name: "Analytical & Structural Learner",
+    description: "Strengths in logical, systematic, and research-based learning. Best in structured problem-solving, coding, mathematical reasoning."
+  },
+  creative: {
+    name: "Creative & Generative Learner",
+    description: "Strengths in iterative, speculative, and experimental learning. Best in open-ended projects, creative AI, speculative design."
+  },
+  systemic: {
+    name: "Systems & Relational Learner",
+    description: "Strengths in holistic, ecological, and ethical thinking. Best in social innovation, systems thinking, interdisciplinary work."
+  }
+};
 
 interface Answer {
   questionId: number;
@@ -297,24 +320,67 @@ const LearningStyleAssessment = () => {
 
   const calculateLearningStyleBreakdown = () => {
     const styles = {
-      visual: 0,
-      auditory: 0,
-      reading: 0,
-      kinesthetic: 0
+      embodied: 0,
+      social: 0,
+      analytical: 0,
+      creative: 0,
+      systemic: 0
+    };
+
+    // Map quadrant IDs to learning styles
+    const styleMap: { [key: string]: keyof typeof styles } = {
+      // Question 1
+      physical: 'embodied',
+      social: 'social',
+      analytical: 'analytical',
+      conceptual: 'systemic',
+
+      // Question 2
+      storytelling: 'social',
+      framework: 'analytical',
+      experimentation: 'creative',
+      discussion: 'systemic',
+
+      // Question 3
+      prototype: 'embodied',
+      plan: 'analytical',
+      imagine: 'creative',
+      systemic: 'systemic',
+
+      // Question 4
+      practice: 'embodied',
+      verbal: 'social',
+      creative: 'creative',
+      application: 'systemic',
+
+      // Question 5
+      implementation: 'embodied',
+      facilitation: 'social',
+      methodology: 'analytical',
+      innovation: 'creative',
+
+      // Question 6
+      demonstrate: 'embodied',
+      dialogue: 'social',
+      structure: 'analytical',
+      context: 'systemic'
     };
 
     answers.forEach(answer => {
-      if (answer.selectedQuadrant.includes('visual')) styles.visual++;
-      else if (answer.selectedQuadrant.includes('auditory') || answer.selectedQuadrant.includes('listen')) styles.auditory++;
-      else if (answer.selectedQuadrant.includes('read') || answer.selectedQuadrant.includes('write')) styles.reading++;
-      else if (answer.selectedQuadrant.includes('kinesthetic') || answer.selectedQuadrant.includes('try') || answer.selectedQuadrant.includes('practice')) styles.kinesthetic++;
+      const style = styleMap[answer.selectedQuadrant];
+      if (style) {
+        styles[style]++;
+      }
     });
 
     const total = Object.values(styles).reduce((a, b) => a + b, 0);
-    return Object.entries(styles).map(([style, count]) => ({
-      style,
-      percentage: Math.round((count / total) * 100)
-    }));
+    return Object.entries(styles)
+      .map(([style, count]) => ({
+        style,
+        percentage: Math.round((count / total) * 100),
+        profile: learningProfiles[style as keyof typeof learningProfiles]
+      }))
+      .sort((a, b) => b.percentage - a.percentage);
   };
 
 
@@ -325,30 +391,34 @@ const LearningStyleAssessment = () => {
     return (
       <div className="min-h-screen bg-gray-900 text-white p-6">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl font-bold mb-6">Your Learning Style Analysis</h1>
+          <h1 className="text-3xl font-bold mb-6">Your Learning Competency Profile</h1>
 
           <div className="grid gap-6">
             <Card className="bg-gray-800/50 border-gray-700">
               <CardContent className="p-6">
                 <h2 className="text-xl font-semibold mb-4">Learning Style Breakdown</h2>
                 <div className="space-y-4">
-                  {breakdown.map(({ style, percentage }) => (
+                  {breakdown.map(({ style, percentage, profile }) => (
                     <div key={style} className="space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="capitalize">{style}</span>
+                        <span className="font-medium">{profile.name}</span>
                         <span>{percentage}%</span>
                       </div>
                       <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${
-                            style === 'visual' ? 'bg-blue-500' :
-                              style === 'auditory' ? 'bg-green-500' :
-                                style === 'reading' ? 'bg-purple-500' :
-                                  'bg-amber-500'
+                            style === 'embodied' ? 'bg-blue-500' :
+                            style === 'social' ? 'bg-green-500' :
+                            style === 'analytical' ? 'bg-purple-500' :
+                            style === 'creative' ? 'bg-amber-500' :
+                            'bg-pink-500'
                           }`}
                           style={{ width: `${percentage}%` }}
                         />
                       </div>
+                      <p className="text-sm text-gray-400">
+                        {profile.description}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -363,27 +433,30 @@ const LearningStyleAssessment = () => {
                 </p>
                 <p className="text-sm text-gray-400 mt-2">
                   This score reflects how decisively you made your choices throughout the assessment.
+                  Higher scores suggest stronger alignment with your chosen learning styles.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardContent className="p-6">
-                <h2 className="text-xl font-semibold mb-4">Recommendations</h2>
-                <div className="space-y-4 text-gray-300">
-                  {breakdown[0].percentage > 30 && (
+            {breakdown[0].percentage > 30 && (
+              <Card className="bg-gray-800/50 border-gray-700">
+                <CardContent className="p-6">
+                  <h2 className="text-xl font-semibold mb-4">Primary Learning Style</h2>
+                  <div className="space-y-4 text-gray-300">
                     <p>
-                      Your dominant learning style is <span className="font-semibold capitalize">{breakdown[0].style}</span>.
-                      Consider incorporating more {breakdown[0].style} elements in your learning process.
+                      Your dominant learning style is the <span className="font-semibold">{breakdown[0].profile.name}</span>.
+                      This suggests you learn best through {breakdown[0].profile.description.toLowerCase()}
                     </p>
-                  )}
-                  <p className="text-sm text-gray-400">
-                    Remember that everyone has a mix of learning styles, and the most effective learning
-                    often comes from combining different approaches.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+                    {breakdown[1].percentage > 25 && (
+                      <p className="text-sm text-gray-400 mt-2">
+                        You also show strong tendencies toward {breakdown[1].profile.name}, 
+                        indicating a versatile learning approach that combines different methods.
+                      </p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             <Button
               onClick={() => {
