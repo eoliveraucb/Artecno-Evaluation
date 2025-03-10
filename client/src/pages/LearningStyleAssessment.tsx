@@ -31,6 +31,7 @@ const LearningStyleAssessment = () => {
   const [currentQuadrant, setCurrentQuadrant] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const { toast } = useToast();
 
   const dropZoneRef = useRef<HTMLDivElement | null>(null);
   const lastUpdateTime = useRef(Date.now());
@@ -220,32 +221,35 @@ const LearningStyleAssessment = () => {
     handleInteractionEnd(e.clientX, e.clientY);
   }, [handleInteractionEnd]);
 
+  const handleShare = useCallback(async () => {
+    const breakdown = calculateLearningStyleBreakdown();
+    const averageConfidence = answers.reduce((acc, curr) => acc + curr.confidenceScore, 0) / answers.length;
+
+    const shareableData = {
+      breakdown,
+      averageConfidence
+    };
+    const shareableLink = generateShareableLink(shareableData);
+
+    try {
+      await navigator.clipboard.writeText(shareableLink);
+      toast({
+        title: "Link Copied!",
+        description: "Share this link with others to show your learning style profile.",
+      });
+    } catch (err) {
+      toast({
+        title: "Couldn't Copy Link",
+        description: "Please try again or copy the link manually.",
+        variant: "destructive",
+      });
+    }
+  }, [answers, toast]);
+
+
   if (showResults) {
     const breakdown = calculateLearningStyleBreakdown();
     const averageConfidence = answers.reduce((acc, curr) => acc + curr.confidenceScore, 0) / answers.length;
-    const { toast } = useToast();
-
-    const handleShare = async () => {
-      const shareableData = {
-        breakdown,
-        averageConfidence
-      };
-      const shareableLink = generateShareableLink(shareableData);
-
-      try {
-        await navigator.clipboard.writeText(shareableLink);
-        toast({
-          title: "Link Copied!",
-          description: "Share this link with others to show your learning style profile.",
-        });
-      } catch (err) {
-        toast({
-          title: "Couldn't Copy Link",
-          description: "Please try again or copy the link manually.",
-          variant: "destructive",
-        });
-      }
-    };
 
     return (
       <div className="min-h-screen bg-gray-900 text-white p-6">
