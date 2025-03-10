@@ -5,6 +5,34 @@ import MovementPattern from '@/components/analysis/MovementPattern';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
+// Constants
+const MOVEMENT_THROTTLE = 50; // ms
+const INTERACTION_BATCH_SIZE = 5;
+
+// Helper Functions
+const calculatePathLinearity = (interactionData: any[]) => {
+  const movements = interactionData.filter(d => d.action === 'drag_move');
+  if (movements.length < 2) return 1;
+
+  let totalDistance = 0;
+  let directDistance = 0;
+
+  for (let i = 1; i < movements.length; i++) {
+    totalDistance += Math.sqrt(
+      Math.pow(movements[i].x - movements[i - 1].x, 2) +
+      Math.pow(movements[i].y - movements[i - 1].y, 2)
+    );
+  }
+
+  directDistance = Math.sqrt(
+    Math.pow(movements[movements.length - 1].x - movements[0].x, 2) +
+    Math.pow(movements[movements.length - 1].y - movements[0].y, 2)
+  );
+
+  return directDistance / totalDistance;
+};
+
+// Questions Data
 const questions = [
   {
     id: 1,
@@ -79,9 +107,6 @@ const questions = [
     ]
   }
 ];
-
-const MOVEMENT_THROTTLE = 50; // ms
-const INTERACTION_BATCH_SIZE = 5;
 
 interface Answer {
   questionId: number;
@@ -292,27 +317,6 @@ const LearningStyleAssessment = () => {
     }));
   };
 
-  const calculatePathLinearity = (interactionData: any[]) => {
-    const movements = interactionData.filter(d => d.action === 'drag_move');
-    if (movements.length < 2) return 1;
-
-    let totalDistance = 0;
-    let directDistance = 0;
-
-    for (let i = 1; i < movements.length; i++) {
-      totalDistance += Math.sqrt(
-        Math.pow(movements[i].x - movements[i - 1].x, 2) +
-        Math.pow(movements[i].y - movements[i - 1].y, 2)
-      );
-    }
-
-    directDistance = Math.sqrt(
-      Math.pow(movements[movements.length - 1].x - movements[0].x, 2) +
-      Math.pow(movements[movements.length - 1].y - movements[0].y, 2)
-    );
-
-    return directDistance / totalDistance;
-  };
 
   if (showResults) {
     const breakdown = calculateLearningStyleBreakdown();
